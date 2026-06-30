@@ -1,10 +1,9 @@
-/* Groups overly short Markdown prose blocks into more readable paragraphs. */
+/* Groups overly short LDSF 2.0 Markdown prose blocks into readable paragraphs. */
 const fs = require("fs");
 const path = require("path");
 
-const contentDir = path.join(__dirname, "..", "content");
-const manifest = JSON.parse(fs.readFileSync(path.join(contentDir, "manifest.json"), "utf8"));
-const skipFiles = new Set();
+const rootDir = path.join(__dirname, "..");
+const targets = [path.join(rootDir, "content"), path.join(rootDir, "content", "v2")];
 
 function isHeading(block) {
   return /^#{1,6}\s/.test(block);
@@ -17,6 +16,7 @@ function isSpecial(block) {
     /^```/.test(block) ||
     /^>/.test(block) ||
     /^[-*]\s+/.test(block) ||
+    /^\d+\.\s+/.test(block) ||
     /^□\s*/.test(block) ||
     /^\|/.test(block) ||
     /^!\[/.test(block)
@@ -24,12 +24,17 @@ function isSpecial(block) {
 }
 
 function isLabel(block) {
-  return /^[A-Z][A-Za-z0-9 &'.-]{2,42}$/.test(block) && !/[.!?]$/.test(block);
+  return (
+    (/^[A-Z][A-Za-z0-9 &'.-]{2,42}$/.test(block) && !/[.!?]$/.test(block)) ||
+    /^\d+(?:\.\d+)?\s+[A-Z][A-Za-z0-9 &'.-]{2,42}$/.test(block)
+  );
 }
 
 function splitBlocks(markdown) {
   return markdown
     .replace(/\r\n/g, "\n")
+    .replace(/([^\n])\n(#{1,6}\s)/g, "$1\n\n$2")
+    .replace(/^(\d+(?:\.\d+)+\s+[^\n]+)\n(?=\S)/gm, "$1\n\n")
     .split(/\n{2,}/)
     .map((block) => block.trim())
     .filter(Boolean);
@@ -41,8 +46,8 @@ function shouldFlush(current, next) {
 
   if (!current.length) return false;
   if (/[,，]$/.test(text.trim())) return false;
-  if (combined.length > 245 && text.length > 115) return true;
-  if (current.length >= 3 && text.length > 130) return true;
+  if (combined.length > 330 && text.length > 150) return true;
+  if (current.length >= 4 && text.length > 180) return true;
   return false;
 }
 
@@ -80,10 +85,15 @@ function formatMarkdown(markdown) {
   return `${output.join("\n\n")}\n`;
 }
 
-manifest.files.forEach(({ file }) => {
-  if (skipFiles.has(file)) return;
-  const filePath = path.join(contentDir, file);
-  const original = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
-  fs.writeFileSync(filePath, formatMarkdown(original), "utf8");
-  console.log(`Formatted ${file}`);
+targets.forEach((contentDir) => {
+  const manifestPath = path.join(contentDir, "manifest.json");
+  if (!fs.existsSync(manifestPath)) return;
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  manifest.files.forEach(({ file }) => {
+    const filePath = path.join(contentDir, file);
+    const original = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
+    fs.writeFileSync(filePath, formatMarkdown(original), "utf8");
+    console.log(`Formatted ${path.relative(rootDir, filePath)}`);
+  });
 });
