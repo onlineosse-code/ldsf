@@ -1,0 +1,30 @@
+{
+  "title": "LDSF OS 2.0",
+  "version": "2.0",
+  "files": [
+    {
+      "file": "01-origin.md",
+      "title": "01 ORIGIN"
+    },
+    {
+      "file": "02-identity.md",
+      "title": "02 IDENTITY"
+    },
+    {
+      "file": "03-movement.md",
+      "title": "03 MOVEMENT"
+    },
+    {
+      "file": "04-experience.md",
+      "title": "04 EXPERIENCE"
+    },
+    {
+      "file": "05-community.md",
+      "title": "05 COMMUNITY"
+    },
+    {
+      "file": "06-future.md",
+      "title": "06 FUTURE"
+    }
+  ]
+}

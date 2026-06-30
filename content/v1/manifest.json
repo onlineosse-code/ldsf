@@ -1,0 +1,94 @@
+{
+  "title": "LDSF Design System 1.0",
+  "version": "1.0",
+  "files": [
+    {
+      "file": "00-cover.md",
+      "title": "00 Cover"
+    },
+    {
+      "file": "01-introduction.md",
+      "title": "01 Introduction"
+    },
+    {
+      "file": "02-brand-foundation.md",
+      "title": "02 Brand Foundation"
+    },
+    {
+      "file": "03-brand-philosophy.md",
+      "title": "03 Brand Philosophy"
+    },
+    {
+      "file": "04-visual-language.md",
+      "title": "04 Visual Language"
+    },
+    {
+      "file": "05-color-system.md",
+      "title": "05 Color System"
+    },
+    {
+      "file": "06-typography.md",
+      "title": "06 Typography"
+    },
+    {
+      "file": "07-ldsf-mark.md",
+      "title": "07 LDSF MARK"
+    },
+    {
+      "file": "08-ldsf-frame.md",
+      "title": "08 LDSF FRAME"
+    },
+    {
+      "file": "09-ldsf-film.md",
+      "title": "09 LDSF FILM"
+    },
+    {
+      "file": "10-photography.md",
+      "title": "10 Photography"
+    },
+    {
+      "file": "11-copywriting.md",
+      "title": "11 Copywriting"
+    },
+    {
+      "file": "12-tone-of-voice.md",
+      "title": "12 Tone of Voice"
+    },
+    {
+      "file": "13-packaging.md",
+      "title": "13 Packaging"
+    },
+    {
+      "file": "14-detail-page.md",
+      "title": "14 Detail Page"
+    },
+    {
+      "file": "15-web-experience.md",
+      "title": "15 Web Experience"
+    },
+    {
+      "file": "16-social-media.md",
+      "title": "16 Social Media"
+    },
+    {
+      "file": "17-campaign.md",
+      "title": "17 Campaign"
+    },
+    {
+      "file": "18-product-philosophy.md",
+      "title": "18 Product Philosophy"
+    },
+    {
+      "file": "19-ai-guideline.md",
+      "title": "19 AI Creative Guideline"
+    },
+    {
+      "file": "20-brand-checklist.md",
+      "title": "20 Brand Checklist"
+    },
+    {
+      "file": "21-future-vision.md",
+      "title": "21 Future Vision"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LDSF OS 2.0 | Brand Operating System</title>
+    <meta name="description" content="Laundry Surfing LDSF OS 2.0 문서입니다. 6개 대분류와 기존 1.0 소분류를 폴더형 목차로 정리했습니다.">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="LDSF OS 2.0">
+    <meta property="og:description" content="Laundry Surfing Brand Operating System 2.0.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-version="2.0" data-toc-style="folder">
+    <a class="skip-link" href="#content">본문으로 이동</a>
+    <div class="progress" aria-hidden="true">
+      <span id="reading-progress"></span>
+    </div>
+
+    <aside class="sidebar" aria-label="Documentation navigation">
+      <header class="sidebar__header">
+        <a class="brand" href="#top" aria-label="LDSF OS 2.0 home">
+          <span class="brand__mark">LS</span>
+          <span>
+            <strong>LDSF</strong>
+            <small data-version-label>OS 2.0</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-toggle" type="button" aria-label="메뉴 닫기" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="search" role="search">
+        <label class="search__label" for="search-input">Search</label>
+        <input id="search-input" type="search" placeholder="문서 검색" autocomplete="off">
+        <div id="search-results" class="search__results" aria-live="polite"></div>
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc__eyebrow">Contents</p>
+        <ol id="toc-list"></ol>
+      </nav>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <button class="icon-button" type="button" aria-label="목차 열기" data-sidebar-open>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="topbar__title" data-document-title>LDSF OS 2.0</div>
+        <div class="topbar__actions">
+          <div class="version-links" aria-label="Version links">
+            <a class="text-button" href="ldsf-1.0.html">1.0</a>
+            <a class="text-button" href="ldsf-2.0.html" aria-current="true">2.0</a>
+          </div>
+          <button class="text-button" type="button" data-print>Print</button>
+          <button class="text-button" type="button" data-theme-toggle aria-pressed="false">Dark</button>
+        </div>
+      </header>
+
+      <main id="content" class="content" tabindex="-1">
+        <section id="top" class="document-hero" aria-labelledby="site-title">
+          <p class="document-hero__kicker">Brand Operating System</p>
+          <h1 id="site-title">LDSF OS 2.0</h1>
+          <p>Ready for the Next Move.</p>
+        </section>
+        <div id="document-root" class="document-root" aria-live="polite">
+          <p class="loading">문서를 불러오는 중입니다.</p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>© Laundry Surfing. Built as a readable brand operating system.</p>
+      </footer>
+    </div>
+
+    <button class="back-to-top" type="button" aria-label="맨 위로 이동" data-back-to-top>↑</button>
+
+    <script src="js/navigation.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/content.generated.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
